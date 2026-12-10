@@ -434,3 +434,14 @@ input[type='range']:focus-visible { outline: var(--focus-ring); outline-offset: 
   }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ─── Páginas legales ────────────────────────────────────────────────────── */
+.legal { padding: var(--s-16) 0 var(--section-y); }
+.legal h1 { font-size: var(--text-h2); }
+.legal__date { margin-top: var(--s-3); color: var(--text-faint); font-size: var(--text-sm); }
+.legal h2 { font-size: 1.15rem; margin: var(--s-12) 0 var(--s-3); }
+.legal p, .legal li { color: var(--text-muted); max-width: 70ch; }
+.legal ul { padding-left: 1.2rem; display: grid; gap: var(--s-2); margin: var(--s-3) 0; }
+.legal a, .check a, .footer__meta a { color: var(--emerald-400); text-decoration: underline; text-underline-offset: 3px; }
+.legal strong { color: var(--text); }
+.todo { color: var(--amber-500); font-style: italic; }
