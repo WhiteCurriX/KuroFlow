@@ -67,7 +67,7 @@ Funciones útiles: `processInvoices` (procesar ya, sin esperar), `kuroflowUninst
 ## 2. Conectar el formulario (Web3Forms, gratis)
 
 1. Ve a <https://web3forms.com>, pon tu email y recibirás una *Access Key*.
-2. En `index.html` sustituye `TU_ACCESS_KEY` por esa clave.
+2. Ya configurado: la clave está en `index.html` (es pública, se puede ver sin problema).
 3. Las solicitudes te llegarán al correo. Hasta que pongas la clave, el formulario avisa de que está en modo demo.
 
 ---
