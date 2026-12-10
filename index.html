@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KuroFlow · Automatiza tus facturas con IA, sin cuotas de software</title>
+  <meta name="claude:search" content="Landing de ventas de KuroFlow, un servicio que automatiza facturas PDF con IA para pymes y gestorías. Incluye una demo animada del flujo correo, JSON, Drive y Sheets, una calculadora de ahorro con sliders, planes de precios y formulario de contacto. Estética oscura y técnica con acento verde esmeralda.">
+  <meta name="description" content="KuroFlow lee las facturas PDF de tu Gmail con IA, las archiva en Google Drive por trimestre y rellena tu hoja contable. Pago único, sin suscripciones a terceros.">
+  <meta name="theme-color" content="#0A0A0C">
+  <meta property="og:title" content="KuroFlow · Facturas automatizadas con IA">
+  <meta property="og:description" content="De tu bandeja de entrada a tu hoja contable en segundos. Sin cuotas mensuales de software.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0C'/%3E%3Cpath d='M9 8v16M9 16l9-8M13 13l7 11' stroke='%2310B981' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ═══ NAV ═══ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="logo" aria-label="KuroFlow, inicio">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 8v16M9 16l9-8M13 13l7 11"/></svg>
+        <span>Kuro<b>Flow</b></span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#demo">Demo</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#ahorro">Ahorro</a>
+        <a href="#planes">Planes</a>
+      </nav>
+      <a href="#contacto" class="btn btn--sm btn--ghost">Auditoría gratis</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow reveal"><span class="dot"></span> Para pymes, gestorías y autónomos</p>
+        <h1 class="hero__title reveal">
+          Automatiza tus facturas y albaranes con IA.
+          <span class="muted">Sin cuotas de software ni plataformas complejas.</span>
+        </h1>
+        <p class="hero__lead reveal">
+          KuroFlow se instala en el Gmail, Drive y Sheets que ya usas. Lee cada PDF, extrae los datos contables,
+          lo archiva por trimestre y rellena tu libro de facturas. Tú solo revisas.
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#contacto" class="btn btn--primary">Solicitar auditoría gratuita <span aria-hidden="true">→</span></a>
+          <a href="#demo" class="btn btn--ghost">Ver la demo en vivo</a>
+        </div>
+        <ul class="hero__stats reveal" aria-label="Datos clave">
+          <li><strong class="mono">~8 s</strong><span>por factura</span></li>
+          <li><strong class="mono">0 €/mes</strong><span>en herramientas de terceros</span></li>
+          <li><strong class="mono">48 h</strong><span>para tenerlo funcionando</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══ SIMULADOR ═══ -->
+    <section class="section" id="demo">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">01 — Demo en vivo</p>
+          <h2>Mira cómo trabaja KuroFlow con una factura real</h2>
+          <p>Simulación del flujo completo: del correo a la hoja contable y la carpeta de Drive.</p>
+        </header>
+
+        <div class="sim reveal">
+          <div class="sim__bar">
+            <ol class="sim__steps" aria-label="Progreso de la simulación">
+              <li data-step="1">Correo</li>
+              <li data-step="2">Lectura IA</li>
+              <li data-step="3">JSON</li>
+              <li data-step="4">Drive</li>
+              <li data-step="5">Sheets</li>
+            </ol>
+            <button class="btn btn--primary btn--sm" id="simRun" type="button">▶ Probar con factura de ejemplo</button>
+          </div>
+
+          <div class="sim__panels">
+            <!-- Gmail -->
+            <article class="panel" id="panelMail" aria-label="Bandeja de Gmail">
+              <header class="panel__head"><span class="panel__icon">✉</span> Gmail · Bandeja</header>
+              <ul class="mail">
+                <li class="mail__item mail__item--old"><span class="mail__from">Newsletter</span><span class="mail__subj">Novedades de diciembre</span></li>
+                <li class="mail__item mail__item--new" id="mailNew">
+                  <div class="mail__row">
+                    <span class="mail__from">Iberdrola Clientes</span>
+                    <span class="tag" id="mailTag">Procesar-Factura</span>
+                  </div>
+                  <span class="mail__subj">Tu factura de electricidad · Nov 2026</span>
+                  <span class="mail__att mono">📎 factura_2026-11.pdf · 182 KB</span>
+                </li>
+                <li class="mail__item mail__item--old"><span class="mail__from">Proveedor Papelería</span><span class="mail__subj">Confirmación de pedido</span></li>
+              </ul>
+              <div class="scan" id="scan" aria-hidden="true"></div>
+            </article>
+
+            <!-- JSON -->
+            <article class="panel panel--code" aria-label="Respuesta de la IA">
+              <header class="panel__head"><span class="panel__icon">{ }</span> Gemini Flash · respuesta</header>
+              <pre class="code mono" id="jsonOut" aria-live="polite"><span class="code__placeholder">// Esperando factura…</span></pre>
+            </article>
+
+            <!-- Drive + Sheets -->
+            <div class="panel-stack">
+              <article class="panel" aria-label="Google Drive">
+                <header class="panel__head"><span class="panel__icon">▤</span> Drive</header>
+                <ul class="tree mono" id="driveTree">
+                  <li>📁 KuroFlow</li>
+                  <li class="tree__l1">📁 Facturas_2026</li>
+                  <li class="tree__l2">📁 T3</li>
+                  <li class="tree__l2" id="treeT4">📁 T4</li>
+                  <li class="tree__l3 tree__file" id="treeFile">📄 2026-11-14_Iberdrola_145.20.pdf</li>
+                </ul>
+              </article>
+              <article class="panel" aria-label="Google Sheets">
+                <header class="panel__head"><span class="panel__icon">▦</span> Sheets · Libro de facturas</header>
+                <div class="sheet-wrap">
+                  <table class="sheet mono">
+                    <thead><tr><th>Fecha</th><th>Proveedor</th><th>Base</th><th>IVA</th><th>Total</th><th>Estado</th></tr></thead>
+                    <tbody id="sheetBody">
+                      <tr><td>02/11</td><td>Movistar</td><td>41,32</td><td>8,68</td><td>50,00</td><td class="ok">✓</td></tr>
+                      <tr class="sheet__new" id="sheetNew"><td>14/11</td><td>Iberdrola</td><td>120,00</td><td>25,20</td><td>145,20</td><td class="ok">✓</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="sim__log mono" id="simLog" aria-live="polite">Listo. Pulsa el botón para iniciar la simulación.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CÓMO FUNCIONA ═══ -->
+    <section class="section section--alt" id="como-funciona">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">02 — Cómo funciona</p>
+          <h2>Tu infraestructura, tus datos, tu control</h2>
+          <p>No te pedimos que cambies de herramienta. KuroFlow vive dentro de tu cuenta de Google.</p>
+        </header>
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature__num mono">01</span>
+            <h3>Etiquetas y te olvidas</h3>
+            <p>Marca el correo con <code>Procesar-Factura</code> o crea un filtro de Gmail que lo haga solo con tus proveedores.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__num mono">02</span>
+            <h3>La IA lee el PDF</h3>
+            <p>Fecha, proveedor, NIF/CIF, número, base, IVA, total y categoría. Valida que base + IVA cuadre con el total.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__num mono">03</span>
+            <h3>Archivo por trimestre</h3>
+            <p>Cada PDF renombrado y guardado en <code>Facturas_2026 / T4</code>. Listo para pasar a tu gestoría.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__num mono">04</span>
+            <h3>Libro de facturas al día</h3>
+            <p>Una fila por factura en Google Sheets, con enlace al PDF y aviso si algo necesita revisión.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ROI ═══ -->
+    <section class="section" id="ahorro">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">03 — Calculadora de ahorro</p>
+          <h2>¿Cuánto te cuesta hoy meter facturas a mano?</h2>
+          <p>Mueve los controles con tus datos reales.</p>
+        </header>
+        <div class="roi reveal">
+          <form class="roi__controls" onsubmit="return false">
+            <div class="field-range">
+              <div class="field-range__top">
+                <label for="rInvoices">Facturas al mes</label>
+                <output class="mono" id="rInvoicesOut" for="rInvoices">120</output>
+              </div>
+              <input type="range" id="rInvoices" min="10" max="1500" step="10" value="120">
+            </div>
+            <div class="field-range">
+              <div class="field-range__top">
+                <label for="rCost">Coste por hora administrativa</label>
+                <output class="mono" id="rCostOut" for="rCost">18 €</output>
+              </div>
+              <input type="range" id="rCost" min="10" max="60" step="1" value="18">
+            </div>
+            <p class="roi__note">Cálculo con 6 min por factura a mano frente a 1 min de revisión con KuroFlow.</p>
+          </form>
+          <div class="roi__results" aria-live="polite">
+            <div class="roi__card">
+              <span class="roi__label">Horas ahorradas al año</span>
+              <strong class="roi__value mono" id="rHours">120 h</strong>
+            </div>
+            <div class="roi__card roi__card--accent">
+              <span class="roi__label">Ahorro anual estimado</span>
+              <strong class="roi__value mono" id="rEuros">2.160 €</strong>
+            </div>
+            <div class="roi__card">
+              <span class="roi__label">Recuperas el plan Pro en</span>
+              <strong class="roi__value mono" id="rPayback">3,3 meses</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PLANES ═══ -->
+    <section class="section section--alt" id="planes">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker mono">04 — Planes</p>
+          <h2>Pagas la instalación una vez. Nada más.</h2>
+          <p>Sin licencias de Make, Zapier ni n8n. El sistema corre en tu propia cuenta de Google.</p>
+        </header>
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>Autónomo</h3>
+            <p class="plan__desc">Para quien recibe sus facturas en un solo correo.</p>
+            <p class="plan__price"><span class="mono">290 €</span> pago único</p>
+            <ul class="plan__list">
+              <li>Instalación en 1 cuenta de Google</li>
+              <li>Carpeta por año y trimestre</li>
+              <li>Libro de facturas en Sheets</li>
+              <li>Filtro automático de Gmail</li>
+              <li>30 días de soporte incluidos</li>
+            </ul>
+            <a href="#contacto" class="btn btn--ghost btn--block" data-plan="Autónomo">Elegir Autónomo</a>
+          </article>
+          <article class="plan plan--featured reveal">
+            <span class="plan__badge mono">Más elegido</span>
+            <h3>Pyme Pro</h3>
+            <p class="plan__desc">Facturas y albaranes de varios buzones y equipos.</p>
+            <p class="plan__price"><span class="mono">590 €</span> pago único</p>
+            <ul class="plan__list">
+              <li>Hasta 3 cuentas o buzones</li>
+              <li>Categorías contables personalizadas</li>
+              <li>Detección de duplicados y descuadres</li>
+              <li>Formación de 1 h a tu equipo</li>
+              <li>60 días de soporte incluidos</li>
+            </ul>
+            <a href="#contacto" class="btn btn--primary btn--block" data-plan="Pyme Pro">Elegir Pyme Pro</a>
+          </article>
+          <article class="plan reveal">
+            <h3>Gestoría</h3>
+            <p class="plan__desc">Un sistema por cliente, entregado con tu marca.</p>
+            <p class="plan__price"><span class="mono">desde 990 €</span> pago único</p>
+            <ul class="plan__list">
+              <li>Hasta 10 clientes instalados</li>
+              <li>Hoja por cliente o consolidada</li>
+              <li>Manual de alta de nuevos clientes</li>
+              <li>Opción marca blanca</li>
+              <li>90 días de soporte incluidos</li>
+            </ul>
+            <a href="#contacto" class="btn btn--ghost btn--block" data-plan="Gestoría">Hablar de mi gestoría</a>
+          </article>
+        </div>
+        <div class="support reveal">
+          <div>
+            <h3>Soporte opcional · <span class="mono accent">29 €/mes</span></h3>
+            <p>Ajustes de categorías, nuevos proveedores, revisión mensual de errores y actualizaciones del modelo de IA. Cancelas cuando quieras: el sistema sigue funcionando sin él.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <p class="kicker mono">05 — Preguntas frecuentes</p>
+          <h2>Lo que suelen preguntarnos</h2>
+        </header>
+        <div class="faq reveal">
+          <details>
+            <summary>¿De verdad no hay cuotas mensuales?</summary>
+            <p>KuroFlow usa Google Apps Script, que está incluido en tu cuenta de Google. La IA de Gemini tiene una capa gratuita; para datos de clientes recomendamos activar la facturación de la API, que con volúmenes de pyme suele quedarse en céntimos al mes y la paga Google directamente a ti, no nosotros.</p>
+          </details>
+          <details>
+            <summary>¿Dónde se guardan mis facturas?</summary>
+            <p>En tu Google Drive y tu Google Sheets. No pasan por servidores nuestros ni por plataformas intermedias. El PDF solo se envía a la API de Google para leerlo.</p>
+          </details>
+          <details>
+            <summary>¿Y si la IA se equivoca?</summary>
+            <p>Cada fila comprueba que base + IVA cuadre con el total. Si no cuadra o falta un dato, se marca como “Revisar” para que lo mires en segundos. Los fallos quedan registrados en una pestaña aparte.</p>
+          </details>
+          <details>
+            <summary>¿Sirve para albaranes y tickets?</summary>
+            <p>Sí, siempre que lleguen en PDF. Adaptamos los campos y categorías a tu caso durante la instalación.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACTO ═══ -->
+    <section class="section section--alt" id="contacto">
+      <div class="container contact">
+        <div class="contact__copy reveal">
+          <p class="kicker mono">06 — Auditoría gratuita</p>
+          <h2>Te decimos cuántas horas puedes recuperar</h2>
+          <p>Cuéntanos cuántas facturas mueves y cómo las recibes. En 24–48 h te respondemos con una propuesta concreta, sin compromiso.</p>
+          <ul class="contact__points">
+            <li>Revisión de tu flujo actual de facturas</li>
+            <li>Estimación de ahorro con tus números</li>
+            <li>Demo con una factura tuya (anonimizada)</li>
+          </ul>
+        </div>
+
+        <!-- Conectado a Web3Forms: sustituye TU_ACCESS_KEY por tu clave de https://web3forms.com -->
+        <form class="form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="TU_ACCESS_KEY">
+          <input type="hidden" name="subject" value="Nueva solicitud de auditoría · KuroFlow">
+          <input type="hidden" name="from_name" value="Web KuroFlow">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form__row">
+            <div class="field">
+              <label for="fName">Nombre</label>
+              <input id="fName" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="fCompany">Empresa</label>
+              <input id="fCompany" name="empresa" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="fType">Tipo de negocio</label>
+              <select id="fType" name="tipo_negocio">
+                <option>Pyme</option>
+                <option>Gestoría / asesoría</option>
+                <option>Autónomo</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="fVolume">Facturas al mes (aprox.)</label>
+              <input id="fVolume" name="facturas_mes" type="number" min="1" inputmode="numeric" placeholder="120">
+            </div>
+            <div class="field">
+              <label for="fPlan">Plan de interés</label>
+              <select id="fPlan" name="plan">
+                <option>Aún no lo sé</option>
+                <option>Autónomo</option>
+                <option>Pyme Pro</option>
+                <option>Gestoría</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fMsg">¿Cómo recibís hoy las facturas?</label>
+            <textarea id="fMsg" name="mensaje" rows="4" placeholder="Por email, en papel, desde portales de proveedores…"></textarea>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="acepta_privacidad" required>
+            <span>Acepto que KuroFlow use estos datos solo para responder a mi solicitud.</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block" id="fSubmit">Solicitar auditoría gratuita</button>
+          <p class="form__status" id="fStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#" class="logo" aria-label="KuroFlow, inicio">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 8v16M9 16l9-8M13 13l7 11"/></svg>
+        <span>Kuro<b>Flow</b></span>
+      </a>
+      <p class="footer__meta mono">Automatización administrativa · España · © <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
