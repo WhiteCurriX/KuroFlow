@@ -25,7 +25,10 @@
 
   /* ─── Revelado progresivo ───────────────────────────────────────────── */
   const revealEls = $$('.reveal');
-  if ('IntersectionObserver' in window && !reducedMotion) {
+  const gsapReady = !!(window.gsap && window.ScrollTrigger) && !reducedMotion;
+  if (gsapReady) {
+    /* anim.js se encarga del revelado con GSAP */
+  } else if ('IntersectionObserver' in window && !reducedMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -161,6 +164,7 @@
   };
 
   sim.btn?.addEventListener('click', runSim);
+  window.KuroFlow = { runSim, isSimRunning: () => sim.running, simStarted: () => sim.btn?.textContent.includes('Repetir') || sim.running };
 
   /* ─── Calculadora de ROI ────────────────────────────────────────────── */
   const MIN_MANUAL = 6;     // minutos por factura a mano
@@ -175,6 +179,15 @@
     input.style.setProperty('--fill', `${pct}%`);
   };
 
+  // Números que «ruedan» hasta su valor (solo transform-free: cambia texto, sin layout pesado)
+  const tweenText = (el, to, fmt) => {
+    if (!el) return;
+    if (!window.gsap || reducedMotion) { el.textContent = fmt(to); return; }
+    const state = el._kf || (el._kf = { v: to });
+    window.gsap.to(state, { v: to, duration: 0.6, ease: 'power3.out', overwrite: true,
+      onUpdate: () => { el.textContent = fmt(state.v); } });
+  };
+
   const calcROI = () => {
     const invoices = Number(rInv.value);
     const cost = Number(rCost.value);
@@ -185,8 +198,8 @@
 
     $('#rInvoicesOut').textContent = num.format(invoices);
     $('#rCostOut').textContent = `${cost} €`;
-    $('#rHours').textContent = `${num.format(hours)} h`;
-    $('#rEuros').textContent = eur.format(euros);
+    tweenText($('#rHours'), hours, v => `${num.format(v)} h`);
+    tweenText($('#rEuros'), euros, v => eur.format(v));
     $('#rPayback').textContent = payback < 1
       ? 'menos de 1 mes'
       : `${dec.format(payback)} ${payback < 1.05 ? 'mes' : 'meses'}`;
